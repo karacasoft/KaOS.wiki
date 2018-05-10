@@ -8,4 +8,4 @@ I have installed my cross-compiler binaries into ~/opt/cross folder. In the `con
 Cross-compiler binaries are prefixed with `i686-elf-` in my system. You may have to change this prefix in the `config.sh` file if you will be using another executable file format.
 
 # Running The System
-QEMU and VirtualBox works fine. You will need to add an ATA drive and use the iso disk image file to boot.
+QEMU and VirtualBox works fine. You will need to add an ATA drive and use the iso disk image file to boot. (The ATA drive is not really used in the current version. But there's code that reads ATA drives in the repository, so it will be used in the near future, lol.)
