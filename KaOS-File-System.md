@@ -73,9 +73,9 @@ In KaOS File System, above mentioned data structures are used in the following o
 # File System Blocks
 A block is defined to be a 4096 bytes of space in KaOS File System. There are three types of content that a block may have.
 
-* File content
-* Directory content
-* Allocation pointers content
+* File Content
+* Directory Content
+* Allocation Pointers Content
 
 ## File Content
 Simply file content. Pure bytes of a file.
@@ -84,6 +84,4 @@ Simply file content. Pure bytes of a file.
 List of file descriptors. A directory block can hold 32 file descriptor entries. But a directory file can allocate more than one block, so it is possible to have more than 32 files in a directory.
 
 ## Allocation Pointers Content
-List of block id's. Block id's are 32 bit unsigned integers. All unallocated block pointers should be 0, but one should use file_size as hint to read the next block.
-
-
+List of block id's. Block id's are 32 bit unsigned integers. All unallocated block pointers should be 0, but one should use file_size as hint to read the next block. A block holds 1023 block pointers. The last pointer is used to point to another Allocation Pointer block. A list of block allocation pointers can go infinitely recursive which, in theory, allows files with infinite sizes. In practice, this is first blocked by the 8 byte file size field which holds finite amount of information about the size of a file. It is also blocked by the size of a storage medium.
