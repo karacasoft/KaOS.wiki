@@ -5,7 +5,7 @@ This document covers the very first version of KaOS File System v0.0.1
 
 # KaOS File System Data Structures
 ## KaOS File System Header
-Header is the first 4096 bytes of the file-system. Only the first 24 bytes of the header is actually used. Rest is padded with 0's.
+Header is the first 4096 bytes of the file-system. Only the first 32 bytes of the header is actually used. Rest is padded with 0's.
 
 Header structure starts with file system signature bytes. They are exactly:
 
@@ -25,8 +25,8 @@ Here's the complete structure of the header:
 |---|---|---|
 | Signature | 10 bytes | Can be used to verify that this volume is a KaOS file system. |
 | Volume Name | 14 bytes | null terminated ASCII string |
-| Start of Blocks | 8 bytes | An unsigned long int that determines the LBA number of the start of blocks. |
-| Total Number of Blocks | 8 bytes | An unsigned long int that determines the number of total blocks that are available in the disk |
+| Start of Blocks | 4 bytes | An unsigned long int that determines the LBA number of the start of blocks. |
+| Total Number of Blocks | 4 bytes | An unsigned long int that determines the number of total blocks that are available in the disk |
 
 ## Block Allocation Bitmap
 Block allocation bitmap comes right after the header block. According to the total number of blocks, this bitmap structure may span over multiple 4096 byte blocks, but it must always be 4096 byte aligned. Any leftover space must be filled with 0xFF's to specify that those blocks cannot be usable.
